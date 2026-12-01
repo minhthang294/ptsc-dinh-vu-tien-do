@@ -15,6 +15,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Robot
 .hero p{margin:0;opacity:.92}
 .badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:13px}
 .badge.warn{background:#fde68a;color:#7c2d12}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.entry{color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.entry:hover{background:rgba(255,255,255,.3)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:-40px 0 20px}
 .kpi,.card{background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(15,76,129,.09)}
 .kpi{padding:14px 18px}
@@ -49,7 +52,7 @@ a{color:var(--brand)}
 </head>
 <body>
 <div class="hero"><div class="wrap">
-  <span class="badge" id="badge">Đang tải sổ tiến độ…</span>
+  <div class="hero-top"><span class="badge" id="badge">Đang tải sổ tiến độ…</span><a class="entry" href="nhap.html">Nhập tiến độ →</a></div>
   <h1 id="title">Tiến độ sửa chữa cầu cảng PTSC Đình Vũ</h1>
   <p id="desc"></p>
 </div></div>
