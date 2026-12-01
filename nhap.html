@@ -79,6 +79,16 @@ input:not([type=checkbox]):focus,textarea:focus,select:focus{outline:2px solid #
 .mapfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:2px}
 .selinfo{font-size:13.5px;font-weight:700;color:var(--brand);white-space:nowrap}
 .pdtitle{font-size:13px;font-weight:700;color:var(--brand);margin:10px 0 2px}
+.guide h2{margin:0 0 4px}
+.guide h3{font-size:16px;margin:0 0 6px;color:var(--brand)}
+.guide .group{margin-top:12px}
+.guide p,.guide li{margin:5px 0}
+.guide ol,.guide ul{margin:6px 0;padding-left:20px}
+.guide code{background:#eef2f7;border-radius:5px;padding:1px 5px;font-size:15px;overflow-wrap:anywhere}
+.guide table{width:100%;border-collapse:collapse;font-size:14.5px}
+.guide th,.guide td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+.guide th{color:var(--brand);white-space:nowrap}
+.guide td:first-child{font-weight:600}
 @media(min-width:640px){.stages{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:768px){#segTabs{display:none}.diagram svg{min-width:0;width:100%}}
 @media(min-width:1024px){.wrap{max-width:1240px}}
@@ -114,6 +124,7 @@ footer a{color:var(--brand)}
     <div class="tabs" id="modeTabs" role="tablist">
       <button type="button" data-mode="map" class="on">Sơ đồ</button>
       <button type="button" data-mode="text">Tin nhắn</button>
+      <button type="button" data-mode="guide">Hướng dẫn</button>
     </div>
 
     <div id="mapPanel">
@@ -145,6 +156,117 @@ footer a{color:var(--brand)}
       <p class="hint">Viết <b>công tác trước, mã sau</b>. Mã nhận cả mã cấu kiện (C64) lẫn vị trí (A-33).
         Công tác: đục, quét keo/phun cát, vỏ composite, ván khuôn/bịt đáy, bơm vữa, trám, dán sợi/carbon, sơn, epoxy, đào bùn, bê tông…
         Thêm <b>bắt đầu</b> nếu mới làm; không ghi thì hiểu là <b>xong</b>. Có thể ghi ngày: <b>ngày 28/11 …</b>.</p>
+    </div>
+
+    <div id="guidePanel" class="hidden guide">
+      <h2>Hướng dẫn nhập tiến độ</h2>
+      <p class="small">Dành cho người nhập tại công trường. Làm lần lượt từ trên xuống.</p>
+
+      <div class="group">
+        <h3>1. Người nhập và Ngày</h3>
+        <p>Gõ <b>tên người nhập</b> ở ô đầu tiên. Máy nhớ tên này cho lần sau.</p>
+        <p>Chọn <b>Ngày</b>, mặc định là hôm nay. Ngày này dùng cho cả lần lưu. Nếu trong tin nhắn có ghi ngày khác thì ngày trong tin được ưu tiên.</p>
+      </div>
+
+      <div class="group">
+        <h3>2. Cách dùng Sơ đồ</h3>
+        <ol>
+          <li>Chọn <b>Loại cấu kiện</b>: Cọc, Dầm, Bản, Đệm tàu.</li>
+          <li>Chọn <b>Công tác</b> cần ghi.</li>
+          <li>Chọn <b>Bắt đầu</b> nếu mới làm, <b>Xong</b> nếu đã hoàn thành.</li>
+          <li>Chạm vào cọc trên mặt bằng. Cọc đang chọn có viền cam và dấu ✓. Chạm lại để bỏ chọn.</li>
+        </ol>
+        <p><b>Ô mờ</b> là chưa đủ điều kiện (chưa xong bước trước) hoặc đã xong. Vẫn chạm được, nhưng đọc cảnh báo vàng trước khi lưu.</p>
+        <p><b>Dầm, Bản, Đệm tàu</b> không vẽ trên mặt bằng cọc: chọn cấu kiện theo danh sách chip, lọc theo phân đoạn PĐ 1–5.</p>
+        <p>Bấm <b>Bỏ chọn hết</b> để làm lại.</p>
+      </div>
+
+      <div class="group">
+        <h3>3. Cách dùng Tin nhắn</h3>
+        <p>Viết <b>công tác trước, mã sau</b>. Nhiều mã cách nhau bằng dấu phẩy hoặc khoảng trắng. Không ghi <b>bắt đầu</b> thì hiểu là <b>xong</b>.</p>
+        <p><code>đục hà C64, C65</code> — đục hà xong cho 2 cọc.</p>
+        <p><code>quét keo C64</code> — quét keo xong.</p>
+        <p><code>bắt đầu dán sợi C65</code> — ghi đang làm, chưa xong.</p>
+        <p><code>quét epoxy H1</code> — công tác của dầm.</p>
+        <p><code>đào bùn M8</code> — công tác chỉ có ở nhóm Cọc II.1.</p>
+        <p>Có thể gõ <b>không dấu</b>: <code>duc ha C65</code>.</p>
+
+        <h3>Từ ngắn cho từng công tác</h3>
+        <p class="small">Gõ một trong các từ ở cột phải. Từ phải thuộc nhóm của mã; nếu không, phần xem trước sẽ cảnh báo.</p>
+        <table>
+          <thead><tr><th>Công tác</th><th>Từ gõ</th></tr></thead>
+          <tbody>
+            <tr><td>Đào bùn</td><td>đào bùn</td></tr>
+            <tr><td>Đục</td><td>đục</td></tr>
+            <tr><td>Mài</td><td>mài, mài vệ sinh, mài hoàn thiện</td></tr>
+            <tr><td>Quét keo / phun cát</td><td>quét keo, keo, phun cát, xóa cát, rắc cát</td></tr>
+            <tr><td>Epoxy</td><td>epoxy, quét epoxy, lăn epoxy</td></tr>
+            <tr><td>Bơm keo / vết nứt</td><td>bơm keo, vết nứt</td></tr>
+            <tr><td>Vỏ composite</td><td>vỏ, composite, nối tấm vỏ</td></tr>
+            <tr><td>Ván khuôn / bịt đáy</td><td>ván khuôn, bịt đáy, cốp pha</td></tr>
+            <tr><td>Bơm vữa</td><td>bơm vữa, đổ vữa, vữa</td></tr>
+            <tr><td>Trám</td><td>trám, trám đầu cọc, trám vá</td></tr>
+            <tr><td>Dán sợi</td><td>dán sợi, sợi, sợi carbon, sợi thủy tinh, carbon</td></tr>
+            <tr><td>Sơn</td><td>sơn, sơn UV, UV</td></tr>
+            <tr><td>Bê tông</td><td>bê tông, đổ bê tông, đổ BT, BT</td></tr>
+            <tr><td>Cốt thép</td><td>cốt thép, thép</td></tr>
+            <tr><td>Hoàn thành toàn bộ</td><td>hoàn thành, hoàn thành toàn bộ, xong toàn bộ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="group">
+        <h3>4. Mã hoặc vị trí</h3>
+        <p>Gõ <b>mã cấu kiện</b> (C64) hoặc <b>vị trí</b> (A-31). Vị trí chỉ tự quy về mã khi không trùng mã khác; nếu trùng, máy báo và yêu cầu gõ mã.</p>
+        <p><code>đục hà A-31</code> — tự quy về cọc C65.</p>
+      </div>
+
+      <div class="group">
+        <h3>5. Ngày khác</h3>
+        <p>Thêm ngày vào đầu tin:</p>
+        <p><code>ngày 28/11 đục hà C1</code> — lưu ngày 28/11.</p>
+        <p><code>hôm qua đục hà C1</code> — lưu ngày hôm qua.</p>
+      </div>
+
+      <div class="group">
+        <h3>6. Nghiệm thu và số BBNT</h3>
+        <p>Ghi <b>nghiệm thu</b> kèm <b>số BBNT</b>. Nếu chỉ ghi nghiệm thu và mã (không kèm công tác), hệ thống ghi <b>Hoàn thành toàn bộ</b> cho các mã đó và đánh dấu nghiệm thu.</p>
+        <p><code>nghiệm thu NT-12 C64 C65</code></p>
+        <p>Thiếu số BBNT sẽ có cảnh báo; nên bổ sung số trước khi lưu.</p>
+      </div>
+
+      <div class="group">
+        <h3>7. Mã ngoài danh mục (phát sinh)</h3>
+        <p>Mã chưa có trong Danh mục vẫn đọc được, ví dụ <code>đục hà C999</code>. Mã này nằm ở ô <b>Mã ngoài danh mục</b> trong phần xem trước.</p>
+        <ol>
+          <li>Kiểm tra lại mã, có thể gõ nhầm.</li>
+          <li>Nếu đúng là cấu kiện phát sinh: tick <b>Đúng mã này, thêm làm phát sinh</b>.</li>
+          <li>Chọn <b>Nhóm</b> công tác phù hợp.</li>
+        </ol>
+        <p>Chưa tick xác nhận thì mã đó không được lưu.</p>
+      </div>
+
+      <div class="group">
+        <h3>8. Xem trước rồi Lưu</h3>
+        <p>Trước khi lưu, xem phần <b>xem trước</b> ngay dưới ô nhập:</p>
+        <ul>
+          <li>Mỗi nhóm là một công tác; chip là các mã sẽ lưu.</li>
+          <li>Bấm chip để bỏ mã nhập nhầm; bấm <b>Khôi phục</b> nếu bỏ nhầm.</li>
+          <li>Đổi <b>Bắt đầu / Xong</b> cho từng nhóm nếu cần.</li>
+          <li>Đọc các cảnh báo vàng: đã xong rồi, chưa xong bước trước, công tác không thuộc nhóm…</li>
+        </ul>
+        <p>Bấm <b>Lưu</b>. Nút ghi rõ số dòng sẽ lưu. Cần có tên người nhập.</p>
+      </div>
+
+      <div class="group">
+        <h3>9. Mất mạng</h3>
+        <p>Bấm <b>Lưu</b> khi không có mạng: dữ liệu vào <b>hàng chờ</b> trên máy. Số lần chờ hiện cạnh nút Lưu. Khi có mạng trở lại hoặc mở lại trang, máy tự gửi lại. Không cần nhập lại.</p>
+      </div>
+
+      <div class="group">
+        <h3>10. Hủy lần nhập gần nhất</h3>
+        <p>Cuối trang có <b>5 lần nhập gần nhất</b>. Bấm <b>Hủy</b> ở lần nhập sai và xác nhận. Dữ liệu không bị xóa; các dòng được đánh dấu <b>Hủy</b> và không tính vào tiến độ. Lần đã hủy hiện chữ “Đã hủy”.</p>
+      </div>
     </div>
     <div id="preview"></div>
   </section>
@@ -487,7 +609,8 @@ footer a{color:var(--brand)}
   }
 
   function refreshParsed() {
-    if (mode === 'map') refreshMapRows(); else parseNow();
+    if (mode === 'map') refreshMapRows();
+    else if (mode === 'text') parseNow();
   }
 
   function setMode(m) {
@@ -496,6 +619,10 @@ footer a{color:var(--brand)}
     document.querySelectorAll('#modeTabs button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     $('mapPanel').classList.toggle('hidden', m !== 'map');
     $('textPanel').classList.toggle('hidden', m !== 'text');
+    $('guidePanel').classList.toggle('hidden', m !== 'guide');
+    $('preview').classList.toggle('hidden', m === 'guide');
+    document.querySelector('.savebar').classList.toggle('hidden', m === 'guide');
+    try { localStorage.setItem('nhap_mode', m); } catch (e) {}
     refreshParsed();
     renderDiagram();
   }
@@ -766,6 +893,10 @@ footer a{color:var(--brand)}
   // ---------- khởi động ----------
   $('ngay').value = TODAY;
   try { $('nguoi').value = localStorage.getItem('nhap_nguoi') || ''; } catch (e) {}
+  try {
+    const savedMode = localStorage.getItem('nhap_mode');
+    if (savedMode === 'text' || savedMode === 'guide') setMode(savedMode);
+  } catch (e) {}
   $('nguoi').addEventListener('input', () => { try { localStorage.setItem('nhap_nguoi', $('nguoi').value.trim()); } catch (e) {} });
   let timer;
   $('msg').addEventListener('input', () => {

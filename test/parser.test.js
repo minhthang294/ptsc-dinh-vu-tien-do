@@ -146,4 +146,59 @@ test('mã viết trước công tác → cảnh báo', () => {
   assert.ok(r.warnings.some(w => /mã viết trước/.test(w)), r.warnings.join(' / '));
 });
 
+// Mỗi ví dụ trong tab Hướng dẫn phải thật sự đọc được.
+test('hướng dẫn: đục hà C64, C65', () => {
+  assert.deepEqual(rows(parse('đục hà C64, C65')),
+    ['C64|Đục hà, mài vệ sinh|Xong', 'C65|Đục hà, mài vệ sinh|Xong']);
+});
+
+test('hướng dẫn: quét keo C64', () => {
+  assert.deepEqual(rows(parse('quét keo C64')), ['C64|Quét keo, phun cát|Xong']);
+});
+
+test('hướng dẫn: bắt đầu dán sợi C65', () => {
+  assert.deepEqual(rows(parse('bắt đầu dán sợi C65')), ['C65|Dán sợi carbon, sơn|Đang làm']);
+});
+
+test('hướng dẫn: quét epoxy H1', () => {
+  assert.deepEqual(rows(parse('quét epoxy H1')), ['H1|Quét epoxy|Xong']);
+});
+
+test('hướng dẫn: đào bùn M8', () => {
+  assert.deepEqual(rows(parse('đào bùn M8')), ['M8|Đào bùn|Xong']);
+});
+
+test('hướng dẫn: đục hà A-31 quy về C65', () => {
+  const r = parse('đục hà A-31');
+  assert.deepEqual(rows(r), ['C65|Đục hà, mài vệ sinh|Xong']);
+  assert.equal(r.rows[0].vt, 'A-31');
+});
+
+test('hướng dẫn: ngày 28/11 đục hà C1', () => {
+  const r = parse('ngày 28/11 đục hà C1');
+  assert.equal(r.date, '2026-11-28');
+  assert.deepEqual(rows(r), ['C1|Đục hà, mài vệ sinh|Xong']);
+});
+
+test('hướng dẫn: hôm qua đục hà C1', () => {
+  const r = parse('hôm qua đục hà C1');
+  assert.equal(r.date, '2026-11-29');
+  assert.deepEqual(rows(r), ['C1|Đục hà, mài vệ sinh|Xong']);
+});
+
+test('hướng dẫn: nghiệm thu NT-12 C64 C65', () => {
+  assert.deepEqual(rows(parse('nghiệm thu NT-12 C64 C65')),
+    ['C64|Hoàn thành toàn bộ|Xong|NT-12', 'C65|Hoàn thành toàn bộ|Xong|NT-12']);
+});
+
+test('hướng dẫn: đục hà C999 là mã ngoài danh mục', () => {
+  const r = parse('đục hà C999');
+  assert.deepEqual(r.rows.map(x => x.ma), ['C999']);
+  assert.equal(r.rows[0].known, false);
+});
+
+test('hướng dẫn: gõ không dấu', () => {
+  assert.deepEqual(rows(parse('duc ha C65')), ['C65|Đục hà, mài vệ sinh|Xong']);
+});
+
 console.log(`\n${passed} test xong.`);
